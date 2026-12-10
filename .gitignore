@@ -19,11 +19,15 @@ target/
 secrets/
 
 # Terraform
-.terraform/
+**/.terraform/*
 *.tfstate
 *.tfstate.*
 *.tfplan
+*.tfvars
+*.tfvars.json
 crash.log
+# Keep example variable files in GitHub
+!*.tfvars.example
 
 # Logs
 *.log
