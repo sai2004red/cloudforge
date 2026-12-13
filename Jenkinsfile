@@ -5,14 +5,14 @@ pipeline {
 
     stages {
 
-        stage('Checkout') {
+        stage('1.Checkout') {
             steps {
                 echo 'Checking out CloudForge source code'
                 checkout scm
             }
         }
 
-        stage('Environment Validation') {
+        stage('2.Environment Validation') {
             steps {
                 echo 'Checking Java version'
                 sh 'java -version'
@@ -28,7 +28,7 @@ pipeline {
             }
         }
 
-        stage('Code Compilation') {
+        stage('3.Code Compilation') {
             steps {
                 dir('application') {
                     echo 'Compiling CloudForge source code...'
@@ -37,7 +37,7 @@ pipeline {
             }
         }
 
-        stage('Unit Testing') {
+        stage('4.Unit Testing') {
             steps {
                 dir('application') {
                     echo 'Running CloudForge unit tests...'
@@ -46,7 +46,7 @@ pipeline {
             }
         }
 
-        stage('Integration Testing') {
+        stage('5.Integration Testing') {
             steps {
                 dir('application') {
                     echo 'Running CloudForge integration tests...'
@@ -55,14 +55,14 @@ pipeline {
             }
         }
 
-        stage('Code Quality Analysis') {
+        stage('6.Code Quality Analysis') {
             steps {
                 dir('application') {
                     withSonarQubeEnv('SonarQubeCloud') {
                         sh '''
                             ./mvnw -B -ntp sonar:sonar \
-                                -Dsonar.organization=your-organization \
-                                -Dsonar.projectKey=your-organization_cloudforge \
+                                -Dsonar.organization=sai2004red \
+                                -Dsonar.projectKey=sai2004red_cloudforge\
                                 -Dsonar.host.url=https://sonarcloud.io
                         '''
                     }
