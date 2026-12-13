@@ -25,9 +25,25 @@ secrets/
 *.tfplan
 *.tfvars
 *.tfvars.json
-crash.log
+
 # Keep example variable files in GitHub
 !*.tfvars.example
+
+# Terraform crash logs
+crash.log
+crash.*.log
+
+# Maven build output
+**/target/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Private keys
+*.pem
+*.key
 
 # Logs
 *.log
