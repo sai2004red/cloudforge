@@ -1,0 +1,8 @@
+aws_region = "us-east-1"
+subnet_id            = "subnet-xxxxxxxx"
+security_group_id    = "sg-xxxxxxxx"
+instance_profile_name = "cloudforge-ec2-instance-profile"
+key_name             = "cloudforge-key"
+
+instance_type     = "t8i.small"
+root_volume_size  = 20
