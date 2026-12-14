@@ -55,12 +55,22 @@ pipeline {
             }
         }
 
-        stage('6.Code Quality Analysis') {
+        stage('6.Maven Packaging') {
+            steps {
+                dir('application') {
+                    echo 'Packaging CloudForge application...'
+                    sh './mvnw -B -ntp -DskipTests package'
+                }
+            }
+        }
+
+        stage('7.Code Quality Analysis') {
             steps {
                 dir('application') {
                     withSonarQubeEnv('SonarQubeCloud') {
                         sh '''
-                            ./mvnw -B -ntp sonar:sonar \
+                            ./mvnw -B -ntp \
+                                org.sonarsource.scanner.maven:sonar-maven-plugin:5.5.0.6356:sonar \
                                 -Dsonar.organization=sai2004red \
                                 -Dsonar.projectKey=sai2004red_cloudforge\
                                 -Dsonar.host.url=https://sonarcloud.io
