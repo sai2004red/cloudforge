@@ -1,0 +1,64 @@
+services:
+
+  # PostgreSQL database
+  postgres:
+    image: postgres:17-alpine
+    container_name: cloudforge-postgres
+
+    environment:
+      POSTGRES_DB: cloudforge_db
+      POSTGRES_USER: cloudforge_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+
+    volumes:
+      - cloudforge-postgres-data:/var/lib/postgresql/data
+
+    networks:
+      - cloudforge-network
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cloudforge_user -d cloudforge_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # CloudForge Spring Boot API
+  api:
+    image: cloudforge-api:latest
+    build:
+      context: ./application
+      dockerfile: Dockerfile
+    container_name: cloudforge-app
+
+    ports:
+      - "8081:8080"
+
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/cloudforge_db
+      DB_USERNAME: cloudforge_user
+      DB_PASSWORD: ${DB_PASSWORD}
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    networks:
+      - cloudforge-network
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+    restart: unless-stopped
+
+volumes:
+  cloudforge-postgres-data:
+    name: cloudforge-postgres-data
+
+networks:
+  cloudforge-network:
+    name: cloudforge-network
+
