@@ -1,4 +1,3 @@
-
 pipeline {
 
     agent any
@@ -72,7 +71,7 @@ pipeline {
                             ./mvnw -B -ntp \
                                 org.sonarsource.scanner.maven:sonar-maven-plugin:5.5.0.6356:sonar \
                                 -Dsonar.organization=sai2004red \
-                                -Dsonar.projectKey=sai2004red_cloudforge\
+                                -Dsonar.projectKey=sai2004red_cloudforge \
                                 -Dsonar.host.url=https://sonarcloud.io
                         '''
                     }
