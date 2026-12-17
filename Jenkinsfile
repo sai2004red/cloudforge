@@ -79,6 +79,17 @@ pipeline {
             }
         }
 
+        stage('8. Docker Image Build') {
+            steps {
+                echo 'Building CloudForge Docker image...'
+                sh '''
+                docker build \
+                -t cloudforge-api:latest \
+                ./application
+                '''
+            }
+        }
+
     }
 
 }
