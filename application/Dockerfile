@@ -30,6 +30,11 @@ FROM eclipse-temurin:21-jre
 
 WORKDIR /app
 
+# Install curl for Docker health checks
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends curl && \
+    rm -rf /var/lib/apt/lists/*
+
 # Create a dedicated non-root application user
 RUN groupadd --system cloudforge && \
     useradd --system --gid cloudforge --create-home cloudforge
