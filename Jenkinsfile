@@ -90,6 +90,55 @@ pipeline {
             }
         }
 
+	stage('9. Automated Docker Deployment') {
+            steps {
+                withCredentials([string(
+                    credentialsId: 'cloudforge-db-password',
+                    variable: 'DB_PASSWORD'
+                )]) {
+                    sh '''
+                        set +x
+
+                        echo "Validating Docker Compose configuration..."
+
+                        docker compose -p cloudforge \
+                            -f docker-compose.yml config -q
+
+                        echo "Deploying CloudForge..."
+
+                        docker compose -p cloudforge \
+                            -f docker-compose.yml up -d api
+
+                        echo "Waiting for CloudForge API health..."
+
+                        for attempt in $(seq 1 24); do
+
+                            status=$(docker inspect \
+                                --format='{{.State.Health.Status}}' \
+                                cloudforge-app 2>/dev/null || true)
+
+                            if [ "$status" = "healthy" ]; then
+                                echo "CloudForge API is healthy."
+                                exit 0
+                            fi
+
+                            if [ "$status" = "unhealthy" ]; then
+                                echo "CloudForge API is unhealthy."
+                                docker logs --tail 50 cloudforge-app
+                                exit 1
+                            fi
+
+                            sleep 5
+                        done
+
+                        echo "CloudForge API did not become healthy in time."
+                        docker logs --tail 50 cloudforge-app
+                        exit 1
+                    '''
+                }
+            }
+        }
+
     }
 
 }
