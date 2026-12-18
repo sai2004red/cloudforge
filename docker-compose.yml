@@ -56,9 +56,11 @@ services:
 
 volumes:
   cloudforge-postgres-data:
+    external: true
     name: cloudforge-postgres-data
 
 networks:
   cloudforge-network:
+    external: true
     name: cloudforge-network
 
