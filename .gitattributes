@@ -1,0 +1,23 @@
+# Default: detect and normalize text files
+* text=auto
+
+# Java and build configuration
+*.java text eol=lf
+*.xml text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.properties text eol=lf
+
+# Infrastructure and scripts
+*.tf text eol=lf
+*.hcl text eol=lf
+*.sh text eol=lf
+/mvnw text eol=lf
+Dockerfile text eol=lf
+
+# Windows scripts
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Documentation
+*.md text eol=lf
